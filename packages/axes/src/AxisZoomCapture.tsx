@@ -50,7 +50,7 @@ interface AxisZoomCaptureState {
 export class AxisZoomCapture extends React.Component<AxisZoomCaptureProps, AxisZoomCaptureState> {
     private readonly ref = React.createRef<SVGRectElement>();
     private clicked = false;
-    private dragHappened = false;
+    private dragHappened = false; // Click without dragging
 
     public constructor(props: AxisZoomCaptureProps) {
         super(props);

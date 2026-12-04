@@ -583,6 +583,11 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
         this.eventCaptureRef.current?.setCursorClass(className);
     };
 
+    /**
+     * In the same dragstart, it is impossible for two components to win; it only returns true for the last draggable subscriber.
+     * @param id
+     * @returns
+     */
     public amIOnTop = (id: string | number) => {
         const dragableComponents = this.subscriptions.filter((each) => each.getPanConditions().draggable);
 
@@ -923,6 +928,12 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
         });
     };
 
+    /**
+     * Broadcast to subscribers
+     * @param type
+     * @param props
+     * @param e
+     */
     public triggerEvent(type: any, props?: any, e?: any) {
         this.subscriptions.forEach((each) => {
             const state = {
@@ -1184,6 +1195,10 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
         });
     };
 
+    public handleDragCancel = (e: React.MouseEvent) => {
+        this.triggerEvent("dragcancel", undefined, e);
+    };
+
     public handleClick = (_: number[], e: React.MouseEvent) => {
         this.triggerEvent("click", this.mutableState, e);
 
@@ -1342,6 +1357,7 @@ export class ChartCanvas<TXAxis extends number | Date> extends React.Component<
                                 onDragStart={this.handleDragStart}
                                 onDrag={this.handleDrag}
                                 onDragComplete={this.handleDragEnd}
+                                onDragCancel={this.handleDragCancel}
                                 onZoom={this.handleZoom}
                                 onPinchZoom={this.handlePinchZoom}
                                 onPinchZoomEnd={this.handlePinchZoomEnd}

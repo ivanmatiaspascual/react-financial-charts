@@ -252,7 +252,11 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
                         if (this.props.onDragStart !== undefined) {
                             this.props.onDragStart(e, this.getMoreProps());
                         }
+                    } else {
+                        this.dragInProgress = false;
                     }
+                } else {
+                    this.dragInProgress = false;
                 }
                 break;
             }
@@ -273,7 +277,9 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
                 if (this.dragInProgress || this.iSetTheCursorClass) {
                     const { setCursorClass } = this.context;
                     setCursorClass(null);
+                    this.iSetTheCursorClass = false;
                 }
+                this.dragInProgress = false;
                 break;
             }
         }
@@ -289,9 +295,11 @@ export class GenericComponent extends React.Component<GenericComponentProps, Gen
     }
 
     public getPanConditions() {
+        const hasDragHandler = this.props.onDragStart !== undefined || this.props.onDrag !== undefined;
         const draggable =
-            !!(this.props.selected && this.moreProps.hovering) ||
-            (this.props.enableDragOnHover && this.moreProps.hovering);
+            hasDragHandler &&
+            (!!(this.props.selected && this.moreProps.hovering) ||
+                !!(this.props.enableDragOnHover && this.moreProps.hovering));
 
         return {
             draggable,
