@@ -39,6 +39,7 @@ interface EventCaptureProps {
         event: React.MouseEvent,
     ) => void;
     readonly onDragComplete?: (details: { mouseXY: number[] }, event: React.MouseEvent) => void;
+    readonly onDragCancel?: (event: React.MouseEvent) => void;
     readonly onMouseDown?: (mouseXY: [number, number], currentCharts: string[], event: React.MouseEvent) => void;
     readonly onMouseMove?: (
         touchXY: [number, number],
@@ -119,7 +120,7 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
     private clicked?: boolean;
     private dx?: number = 0;
     private dy?: number = 0;
-    private dragHappened?: boolean;
+    private dragHappened?: boolean; // Click without dragging
     private focus?: boolean;
     private lastNewPos?: [number, number];
     private mouseInside = false;
@@ -386,6 +387,12 @@ export class EventCapture extends React.Component<EventCaptureProps, EventCaptur
             const { onDragComplete } = this.props;
             if (onDragComplete !== undefined) {
                 onDragComplete({ mouseXY }, e);
+            }
+        } else {
+            // To clean
+            const { onDragCancel } = this.props;
+            if (onDragCancel !== undefined) {
+                onDragCancel(e);
             }
         }
 

@@ -51,9 +51,10 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
     private width = 0;
 
     public render() {
-        const { interactiveCursorClass } = this.props;
+        const { selected, interactiveCursorClass } = this.props;
         const { onHover, onUnHover } = this.props;
         const { onDragStart, onDrag, onDragComplete } = this.props;
+        const enableDragOnHover = onDragStart !== undefined || onDrag !== undefined;
 
         return (
             <GenericChartComponent
@@ -62,7 +63,8 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
                 canvasToDraw={getMouseCanvas}
                 canvasDraw={this.drawOnCanvas}
                 interactiveCursorClass={interactiveCursorClass}
-                enableDragOnHover
+                selected={selected}
+                enableDragOnHover={enableDragOnHover}
                 onDragStart={onDragStart}
                 onDrag={onDrag}
                 onDragComplete={onDragComplete}

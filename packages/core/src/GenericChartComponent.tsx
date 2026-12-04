@@ -2,7 +2,7 @@ import { GenericComponent } from "./GenericComponent";
 import { isDefined } from "./utils";
 import { ChartContext } from "./Chart";
 
-const ALWAYS_TRUE_TYPES = ["drag", "dragend"];
+const ALWAYS_TRUE_TYPES = ["drag", "dragend", "dragcancel"];
 
 export class GenericChartComponent extends GenericComponent {
     public static defaultProps = GenericComponent.defaultProps;
