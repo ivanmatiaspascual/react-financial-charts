@@ -6,6 +6,7 @@ import { ClickableShape, InteractiveYCoordinate } from "../components";
 export interface EachInteractiveYCoordinateProps {
     readonly index?: number;
     readonly draggable: boolean;
+    readonly enableDragOnHover?: boolean;
     readonly yValue: number;
     readonly bgFill: string;
     readonly stroke: string;
@@ -43,6 +44,7 @@ export class EachInteractiveYCoordinate extends React.Component<
         strokeWidth: 1,
         selected: false,
         draggable: false,
+        enableDragOnHover: true,
     };
 
     private dragStartPosition: any;
@@ -80,6 +82,7 @@ export class EachInteractiveYCoordinate extends React.Component<
             edge,
             textBox,
             draggable,
+            enableDragOnHover,
         } = this.props;
 
         const { hover, closeIconHover } = this.state;
@@ -102,6 +105,7 @@ export class EachInteractiveYCoordinate extends React.Component<
                     ref={this.saveNodeType("priceCoordinate")}
                     selected={selected && !closeIconHover}
                     hovering={hover || closeIconHover}
+                    enableDragOnHover={enableDragOnHover}
                     interactiveCursorClass="react-financial-charts-move-cursor"
                     {...hoverHandler}
                     {...dragProps}

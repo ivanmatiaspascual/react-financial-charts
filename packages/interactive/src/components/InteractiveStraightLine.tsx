@@ -35,6 +35,7 @@ export interface StraightLineProps {
     readonly withEdge?: boolean;
     readonly tolerance?: number;
     readonly selected?: boolean;
+    readonly enableDragOnHover?: boolean;
 }
 
 export class InteractiveStraightLine extends React.Component<StraightLineProps> {
@@ -51,10 +52,11 @@ export class InteractiveStraightLine extends React.Component<StraightLineProps> 
         children: noop,
         tolerance: 7,
         selected: false,
+        enableDragOnHover: false,
     };
 
     public render() {
-        const { selected, interactiveCursorClass } = this.props;
+        const { selected, interactiveCursorClass, enableDragOnHover } = this.props;
         const { onDragStart, onDrag, onDragComplete, onHover, onUnHover } = this.props;
 
         return (
@@ -64,6 +66,7 @@ export class InteractiveStraightLine extends React.Component<StraightLineProps> 
                 canvasDraw={this.drawOnCanvas}
                 interactiveCursorClass={interactiveCursorClass}
                 selected={selected}
+                enableDragOnHover={enableDragOnHover}
                 onDragStart={onDragStart}
                 onDrag={onDrag}
                 onDragComplete={onDragComplete}

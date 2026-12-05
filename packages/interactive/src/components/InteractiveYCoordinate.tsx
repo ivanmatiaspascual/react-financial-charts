@@ -37,6 +37,7 @@ export interface InteractiveYCoordinateProps {
     readonly tolerance: number;
     readonly selected: boolean;
     readonly hovering: boolean;
+    readonly enableDragOnHover?: boolean;
 }
 
 export class InteractiveYCoordinate extends React.Component<InteractiveYCoordinateProps> {
@@ -46,15 +47,16 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
         tolerance: 4,
         selected: false,
         hovering: false,
+        enableDragOnHover: true,
     };
 
     private width = 0;
 
     public render() {
-        const { selected, interactiveCursorClass } = this.props;
+        const { selected, interactiveCursorClass, enableDragOnHover } = this.props;
         const { onHover, onUnHover } = this.props;
         const { onDragStart, onDrag, onDragComplete } = this.props;
-        const enableDragOnHover = onDragStart !== undefined || onDrag !== undefined;
+        const hasDragHandler = onDragStart !== undefined || onDrag !== undefined;
 
         return (
             <GenericChartComponent
@@ -64,7 +66,7 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
                 canvasDraw={this.drawOnCanvas}
                 interactiveCursorClass={interactiveCursorClass}
                 selected={selected}
-                enableDragOnHover={enableDragOnHover}
+                enableDragOnHover={Boolean(enableDragOnHover) && hasDragHandler}
                 onDragStart={onDragStart}
                 onDrag={onDrag}
                 onDragComplete={onDragComplete}

@@ -18,6 +18,7 @@ export interface InteractiveTextProps {
     readonly position?: any;
     readonly interactiveCursorClass?: string;
     readonly selected: boolean;
+    readonly enableDragOnHover?: boolean;
     readonly text: string;
     readonly textFill: string;
     readonly tolerance: number;
@@ -29,6 +30,7 @@ export class InteractiveText extends React.Component<InteractiveTextProps> {
         fontWeight: "normal", // standard dev
         tolerance: 4,
         selected: false,
+        enableDragOnHover: false,
     };
 
     private calculateTextWidth = true;
@@ -44,7 +46,7 @@ export class InteractiveText extends React.Component<InteractiveTextProps> {
     }
 
     public render() {
-        const { selected, interactiveCursorClass } = this.props;
+        const { selected, interactiveCursorClass, enableDragOnHover } = this.props;
         const { onHover, onUnHover } = this.props;
         const { onDragStart, onDrag, onDragComplete } = this.props;
 
@@ -55,6 +57,7 @@ export class InteractiveText extends React.Component<InteractiveTextProps> {
                 canvasDraw={this.drawOnCanvas}
                 interactiveCursorClass={interactiveCursorClass}
                 selected={selected}
+                enableDragOnHover={enableDragOnHover}
                 onDragStart={onDragStart}
                 onDrag={onDrag}
                 onDragComplete={onDragComplete}

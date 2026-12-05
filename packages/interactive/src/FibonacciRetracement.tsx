@@ -6,6 +6,7 @@ import { EachFibRetracement } from "./wrapper";
 
 interface FibonacciRetracementProps {
     readonly enabled: boolean;
+    readonly enableDragOnHover?: boolean;
     readonly width?: number;
     readonly onStart?: (moreProps: any) => void;
     readonly onComplete?: (e: React.MouseEvent, newRetracements: any[], moreProps: any) => void;
@@ -42,6 +43,7 @@ interface FibonacciRetracementState {
 export class FibonacciRetracement extends React.Component<FibonacciRetracementProps, FibonacciRetracementState> {
     public static defaultProps = {
         enabled: true,
+        enableDragOnHover: false,
         type: "RAY",
         retracements: [],
         onSelect: noop,
@@ -104,7 +106,7 @@ export class FibonacciRetracement extends React.Component<FibonacciRetracementPr
             type,
         } = this.props;
 
-        const { enabled, hoverText } = this.props;
+        const { enabled, enableDragOnHover, hoverText } = this.props;
         const overrideIndex = isDefined(override) ? override.index : null;
         const hoverTextWidthDefault = {
             ...FibonacciRetracement.defaultProps.hoverText,
@@ -139,6 +141,7 @@ export class FibonacciRetracement extends React.Component<FibonacciRetracementPr
                             index={idx}
                             type={each.type}
                             selected={each.selected}
+                            enableDragOnHover={enableDragOnHover}
                             {...(idx === overrideIndex ? override : each)}
                             hoverText={eachHoverText}
                             appearance={eachAppearance}

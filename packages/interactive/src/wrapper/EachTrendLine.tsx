@@ -24,6 +24,7 @@ export interface EachTrendLineProps {
     readonly strokeOpacity: number;
     readonly defaultClassName?: string;
     readonly selected?: boolean;
+    readonly enableDragOnHover?: boolean;
     readonly strokeStyle: string;
     readonly strokeWidth: number;
     readonly strokeDasharray: strokeDashTypes;
@@ -58,6 +59,7 @@ export class EachTrendLine extends React.Component<EachTrendLineProps, EachTrend
         onEdge2Drag: noop,
         onSelect: noop,
         selected: false,
+        enableDragOnHover: false,
         edgeStroke: "#000000",
         edgeFill: "#FFFFFF",
         edgeStrokeWidth: 2,
@@ -103,6 +105,7 @@ export class EachTrendLine extends React.Component<EachTrendLineProps, EachTrend
             lineInteractiveCursor,
             hoverText,
             selected,
+            enableDragOnHover,
             onDragComplete,
         } = this.props;
 
@@ -119,7 +122,8 @@ export class EachTrendLine extends React.Component<EachTrendLineProps, EachTrend
             <g>
                 <InteractiveStraightLine
                     ref={this.saveNodeType("line")}
-                    selected={selected || hover}
+                    selected={selected}
+                    enableDragOnHover={enableDragOnHover}
                     onHover={this.handleHover}
                     onUnHover={this.handleHover}
                     x1Value={x1Value}

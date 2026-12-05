@@ -7,6 +7,7 @@ import { EachTrendLine } from "./wrapper";
 export interface TrendLineProps {
     readonly snap: boolean;
     readonly enabled: boolean;
+    readonly enableDragOnHover?: boolean;
     readonly snapTo?: (datum: any) => number | number[];
     readonly shouldDisableSnap?: (e: React.MouseEvent) => boolean;
     readonly onStart: (e: React.MouseEvent, moreProps: any) => void;
@@ -41,6 +42,7 @@ interface TrendLineState {
 export class TrendLine extends React.Component<TrendLineProps, TrendLineState> {
     public static defaultProps = {
         type: "XLINE",
+        enableDragOnHover: false,
         onStart: noop,
         onSelect: noop,
         currentPositionStroke: "#000000",
@@ -94,6 +96,7 @@ export class TrendLine extends React.Component<TrendLineProps, TrendLineState> {
             currentPositionStroke,
             currentPositionStrokeWidth,
             enabled,
+            enableDragOnHover,
             hoverText,
             shouldDisableSnap,
             snap,
@@ -136,6 +139,7 @@ export class TrendLine extends React.Component<TrendLineProps, TrendLineState> {
                             index={idx}
                             type={each.type}
                             selected={each.selected}
+                            enableDragOnHover={enableDragOnHover}
                             x1Value={getValueFromOverride(override, idx, "x1Value", each.start[0])}
                             y1Value={getValueFromOverride(override, idx, "y1Value", each.start[1])}
                             x2Value={getValueFromOverride(override, idx, "x2Value", each.end[0])}
