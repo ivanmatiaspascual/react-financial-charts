@@ -25,6 +25,7 @@ interface InteractiveTextProps {
         | "CREATION" // Drawing new texts
         | "MODIFICATION" // Edit existing texts
         | "NONE"; // Lock existing texts
+    readonly enableDragOnHover?: boolean;
 }
 
 interface InteractiveTextState {
@@ -54,6 +55,7 @@ export class InteractiveText extends React.Component<InteractiveTextProps, Inter
             selectedText: "",
         },
         textList: [],
+        enableDragOnHover: false,
     };
 
     public static contextType = ChartContext;
@@ -76,7 +78,7 @@ export class InteractiveText extends React.Component<InteractiveTextProps, Inter
     }
 
     public render() {
-        const { textList, defaultText, hoverText, mode } = this.props;
+        const { textList, defaultText, hoverText, enableDragOnHover, mode } = this.props;
         const { override } = this.state;
         return (
             <g>
@@ -97,6 +99,7 @@ export class InteractiveText extends React.Component<InteractiveTextProps, Inter
                             key={idx}
                             ref={this.saveNodeType(idx)}
                             index={idx}
+                            enableDragOnHover={enableDragOnHover}
                             {...props}
                             selected={each.selected}
                             position={getValueFromOverride(override, idx, "position", each.position)}

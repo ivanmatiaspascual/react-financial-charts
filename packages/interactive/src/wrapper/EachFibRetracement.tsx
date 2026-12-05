@@ -14,6 +14,7 @@ export interface EachFibRetracementProps {
     readonly yDisplayFormat: (value: number) => string;
     readonly type: string;
     readonly selected: boolean;
+    readonly enableDragOnHover?: boolean;
     readonly appearance: {
         readonly strokeStyle: string;
         readonly strokeWidth: number;
@@ -65,6 +66,7 @@ export class EachFibRetracement extends React.Component<EachFibRetracementProps,
             r: 5,
         },
         selected: false,
+        enableDragOnHover: false,
         onDrag: noop,
         hoverText: {
             enable: false,
@@ -94,7 +96,7 @@ export class EachFibRetracement extends React.Component<EachFibRetracementProps,
         const { strokeStyle, strokeWidth } = appearance;
         const { fontFamily, fontSize, fontFill } = appearance;
         const { edgeStroke, edgeFill, nsEdgeFill, edgeStrokeWidth, r } = appearance;
-        const { hoverText, selected } = this.props;
+        const { hoverText, selected, enableDragOnHover } = this.props;
         const { hover } = this.state;
         const { onDragComplete } = this.props;
         const lines = helper({ x1, x2, y1, y2 });
@@ -169,6 +171,7 @@ export class EachFibRetracement extends React.Component<EachFibRetracementProps,
                             <InteractiveStraightLine
                                 ref={this.saveNodeType(`line_${j}`)}
                                 selected={enabled && selected}
+                                enableDragOnHover={enabled && enableDragOnHover}
                                 {...hoverHandler}
                                 type={lineType}
                                 x1Value={line.x1}

@@ -17,6 +17,7 @@ export interface EachTextProps {
     readonly fontSize: number;
     readonly text: string;
     readonly selected: boolean;
+    readonly enableDragOnHover?: boolean;
     readonly onDrag?: (e: React.MouseEvent, index: number | undefined, xyValue: number[]) => void;
     readonly onDragComplete?: (e: React.MouseEvent, moreProps: any) => void;
     readonly hoverText: {
@@ -41,6 +42,7 @@ export class EachText extends React.Component<EachTextProps, EachTextState> {
     public static defaultProps = {
         bgStrokeWidth: 1,
         selected: false,
+        enableDragOnHover: false,
         hoverText: {
             ...HoverTextNearMouse.defaultProps,
             enable: true,
@@ -86,6 +88,7 @@ export class EachText extends React.Component<EachTextProps, EachTextState> {
             text,
             hoverText,
             selected,
+            enableDragOnHover,
             onDragComplete,
         } = this.props;
         const { hover } = this.state;
@@ -107,6 +110,7 @@ export class EachText extends React.Component<EachTextProps, EachTextState> {
                 <InteractiveText
                     ref={this.saveNodeType("text")}
                     selected={enabled && selected}
+                    enableDragOnHover={enabled && enableDragOnHover}
                     interactiveCursorClass="react-financial-charts-move-cursor"
                     {...hoverHandler}
                     onDragStart={this.handleDragStart}

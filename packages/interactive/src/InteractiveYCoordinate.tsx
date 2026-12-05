@@ -49,6 +49,7 @@ interface InteractiveYCoordinateProps {
     readonly hoverText: object;
     readonly yCoordinateList: any[];
     readonly enabled: boolean;
+    readonly enableDragOnHover?: boolean;
 }
 
 interface InteractiveYCoordinateState {
@@ -103,6 +104,7 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
             text: "Click and drag the edge circles",
         },
         yCoordinateList: [],
+        enableDragOnHover: true,
     };
 
     public static contextType = ChartContext;
@@ -124,7 +126,7 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
     }
 
     public render() {
-        const { yCoordinateList } = this.props;
+        const { yCoordinateList, enableDragOnHover } = this.props;
         const { override } = this.state;
         return (
             <g>
@@ -135,6 +137,7 @@ export class InteractiveYCoordinate extends React.Component<InteractiveYCoordina
                             key={each.id}
                             ref={this.saveNodeType(idx)}
                             index={idx}
+                            enableDragOnHover={enableDragOnHover}
                             {...props}
                             selected={each.selected}
                             yValue={getValueFromOverride(override, idx, "yValue", each.yValue)}
