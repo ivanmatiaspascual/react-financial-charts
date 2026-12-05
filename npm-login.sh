@@ -11,10 +11,31 @@ function log() {
 }
 
 function main() {
-	access_token=$1
-	npm login
-	npm config set //registry.npmjs.org/:_authToken=$access_token
+	local status=0
+	local access_token="$1"
+	if [ -z "$access_token" ]; then
+		echo "Error: access_token argument is required." >&2
+		status=1
+	fi
+	if [ $status -eq 0 ]; then
+		cd "$__dir"
+		status=$?
+	fi
+	if [ $status -eq 0 ]; then
+		# Prepare nodejs (.nvmrc)
+		source "$__dir/nvm.source.sh"
+		status=$?
+	fi
+	if [ $status -eq 0 ]; then
+		npm login
+		status=$?
+	fi
+	if [ $status -eq 0 ]; then
+		npm config set "//registry.npmjs.org/:_authToken=$access_token"
+		status=$?
+	fi
+	return $status
 }
 
-main $@
-exit 0
+main "$@"
+exit $?
