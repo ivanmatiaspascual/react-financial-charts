@@ -12,13 +12,9 @@ function log() {
 
 function main() {
 	local status=0
-	cd "$__dir"
+	# Prepare nodejs (.nvmrc)
+	source "$__dir/nvm.source.sh"
 	status=$?
-	if [ $status -eq 0 ]; then
-		# Prepare nodejs (.nvmrc)
-		source "$__dir/nvm.source.sh"
-		status=$?
-	fi
 	if [ $status -eq 0 ]; then
 		npm version --no-commit-hooks --no-git-tag-version "$@"
 		status=$?
