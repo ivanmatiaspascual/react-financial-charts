@@ -11,9 +11,24 @@ function log() {
 }
 
 function main() {
-	./npm-ci.sh
-	npm run build
+	local status=0
+	cd "$__dir"
+	status=$?
+	if [ $status -eq 0 ]; then
+		# Prepare nodejs (.nvmrc)
+		source "$__dir/nvm.source.sh"
+		status=$?
+	fi
+	if [ $status -eq 0 ]; then
+		./npm-ci.sh
+		status=$?
+	fi
+	if [ $status -eq 0 ]; then
+		npm run build
+		status=$?
+	fi
+	return $status
 }
 
-main $@
-exit 0
+main
+exit $?

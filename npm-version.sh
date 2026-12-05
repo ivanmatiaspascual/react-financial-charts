@@ -11,8 +11,16 @@ function log() {
 }
 
 function main() {
-	npm version --no-commit-hooks --no-git-tag-version $@
+	local status=0
+	# Prepare nodejs (.nvmrc)
+	source "$__dir/nvm.source.sh"
+	status=$?
+	if [ $status -eq 0 ]; then
+		npm version --no-commit-hooks --no-git-tag-version "$@"
+		status=$?
+	fi
+	return $status
 }
 
-main $@
-exit 0
+main "$@"
+exit $?
