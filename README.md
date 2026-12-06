@@ -97,6 +97,32 @@ To start up a development server run:
 npm start
 ```
 
+### Local development with yalc
+
+To test local changes in a consumer application without publishing to npm:
+
+- **Prerequisite**: install [yalc](https://github.com/wclr/yalc) globally (using the Node version in `.nvmrc`):
+
+```bash
+npm install -g yalc
+```
+
+- **Initial build and publish** to the local store (`~/.yalc`):
+
+```bash
+./yalc-publish.sh
+```
+
+  Runs `./npm-build.sh` and publishes all packages (except `stories`) to the local `yalc` store.
+
+- **Push subsequent changes** to linked projects (after rebuilding the modified packages, e.g. `npm run build` or `npm run build:core`):
+
+```bash
+./yalc-push.sh
+```
+
+  Re-publishes and pushes all packages (except `stories`) to every project linked with `yalc`.
+
 ## Roadmap
 
 - [x] Convert to typescript
