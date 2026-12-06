@@ -20,6 +20,10 @@ function main() {
 		status=$?
 	fi
 	if [ $status -eq 0 ]; then
+		./npm-build.sh
+		status=$?
+	fi
+	if [ $status -eq 0 ]; then
 		npx lerna exec --ignore='*/stories' -- yalc publish --push
 		status=$?
 	fi

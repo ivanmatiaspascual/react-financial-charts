@@ -115,13 +115,13 @@ npm install -g yalc
 
   Runs `./npm-build.sh` and publishes all packages (except `stories`) to the local `yalc` store.
 
-- **Push subsequent changes** to linked projects (after rebuilding the modified packages, e.g. `npm run build` or `npm run build:core`):
+- **Push subsequent changes** to linked projects:
 
 ```bash
 ./yalc-push.sh
 ```
 
-  Re-publishes and pushes all packages (except `stories`) to every project linked with `yalc`.
+  Runs `./npm-build.sh`, re-publishes and pushes all packages (except `stories`) to every project linked with `yalc`.
 
 ## Roadmap
 
